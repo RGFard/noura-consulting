@@ -1,6 +1,7 @@
 // gatsby-browser.js
 import React from "react";
 import Layout from "./src/components/layout/Layout";
+import "./src/sass/style.scss";
 
 export const wrapPageElement = ({ element }) => (
   <Layout>{element}</Layout>
