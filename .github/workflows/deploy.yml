@@ -30,7 +30,19 @@ jobs:
           GATSBY_RECAPTCHA_SITE_KEY: ${{ secrets.GATSBY_RECAPTCHA_SITE_KEY }}
 
       - uses: shinyinc/action-aws-cli@v1.2
-      - run: aws s3 sync public s3://${{ secrets.AWS_S3_BUCKET_NAME }}/
+      # Pages and page data must be re-checked on every visit, or returning visitors
+      # keep seeing old content after a deploy. Hashed JS/CSS files can be cached for a year.
+      - run: |
+          aws s3 sync public s3://${{ secrets.AWS_S3_BUCKET_NAME }}/ \
+            --exclude "*.html" --exclude "page-data/*" --exclude "sw.js" \
+            --exclude "*.js" --exclude "*.css" \
+            --cache-control "public, max-age=86400"
+          aws s3 sync public s3://${{ secrets.AWS_S3_BUCKET_NAME }}/ \
+            --exclude "*" --include "*.js" --include "*.css" --exclude "sw.js" \
+            --cache-control "public, max-age=31536000, immutable"
+          aws s3 sync public s3://${{ secrets.AWS_S3_BUCKET_NAME }}/ \
+            --exclude "*" --include "*.html" --include "page-data/*" --include "sw.js" \
+            --cache-control "public, max-age=0, must-revalidate"
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
