@@ -86,6 +86,11 @@
       &--2nd {
         color: $color-black;
       }
+
+      &--3rd {
+        color: $color-secondary;
+        margin-left: 0.3em;
+      }
     }
 
     &-console-btn {

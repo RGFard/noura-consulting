@@ -13,6 +13,7 @@ const TopNav = ({ siteMetadata }) => {
                     <Link to="/" className="nav__item-logo">
                         <p className="nav__item-logo--1st">Data</p>
                         <p className="nav__item-logo--2nd">Nexus</p>
+                        <p className="nav__item-logo--3rd">core</p>
                     </Link>
                     <div className=""></div>
                 </li>
