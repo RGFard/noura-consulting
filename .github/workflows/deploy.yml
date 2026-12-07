@@ -7,6 +7,12 @@ on:
     paths:
       - "**"
 
+# Only one deploy at a time. A newer push waits for the running deploy, so an older build
+# can't finish last and overwrite a newer one.
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
 defaults:
   run:
     working-directory: package
