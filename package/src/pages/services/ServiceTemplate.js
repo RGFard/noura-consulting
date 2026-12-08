@@ -33,6 +33,11 @@ const ServiceTemplate = ({ data }) => {
 
   const headerImage = getImage(mainImage?.gatsbyImageData);
   const videoUrl = video?.file?.url;
+  // Dark header videos are dimmed so the page reads well. Light-mode videos
+  // are marked with "light" in the asset's title or description and are not dimmed.
+  const isLightVideo = /\blight\b/i.test(
+    `${video?.title || ""} ${video?.description || ""}`
+  );
 
   const bodyDescription = setupRichText({
     raw: description.raw,
@@ -47,7 +52,7 @@ const ServiceTemplate = ({ data }) => {
       <main className="template2">
         {videoUrl ? (
           <div className="template2">
-            <Video src={videoUrl} dark />
+            <Video src={videoUrl} dark={!isLightVideo} />
           </div>
         ) : (
           <section className="template2__section--header">
@@ -93,6 +98,8 @@ export const query = graphql`
         description
       }
       video {
+        title
+        description
         file {
           url
         }
