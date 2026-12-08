@@ -48,16 +48,23 @@ const setupRichText = ({
 
     renderNode: {
       /* ---------- Links ---------- */
-      [INLINES.HYPERLINK]: (node, children) => (
-        <a
-          href={node.data.uri}
-          className="underline"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {children}
-        </a>
-      ),
+      // Links to this site (e.g. "/#ai-coding-tools-control-center") open in
+      // the same tab; outside links open in a new tab.
+      [INLINES.HYPERLINK]: (node, children) => {
+        const uri = node.data.uri || "";
+        const isInternal = uri.startsWith("/") || uri.startsWith("#");
+        return (
+          <a
+            href={uri}
+            className="underline"
+            {...(isInternal
+              ? {}
+              : { target: "_blank", rel: "noopener noreferrer" })}
+          >
+            {children}
+          </a>
+        );
+      },
 
       /* ---------- Headings ---------- */
       [BLOCKS.HEADING_1]: (_, children) => (
