@@ -26,6 +26,7 @@ export default function HomePage({ data }) {
       <PageIntro intro={data.contentfulPageIntro} />
 
       <Services
+        maxOrder={10}
         footerButton={footerButton}
       />
 

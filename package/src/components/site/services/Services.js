@@ -29,9 +29,12 @@ const query = graphql`
 }
 `;
 
+// Old services (Dec 2026) were moved to order 10 and up. Pages that pass
+// maxOrder only list the services below it (the home page shows new products only).
 const Services = ({
   footerButton,
-  footerUrl
+  footerUrl,
+  maxOrder,
 }) => {
   const data = useStaticQuery(query);
 
@@ -54,7 +57,11 @@ const Services = ({
         </p>
       )}
 
-      <Service services={data?.allContentfulService?.nodes ?? []} />
+      <Service
+        services={(data?.allContentfulService?.nodes ?? []).filter(
+          (s) => maxOrder === undefined || (s.order ?? 0) < maxOrder
+        )}
+      />
 
       {footerButton && (
         <div className="services__footer">
