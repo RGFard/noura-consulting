@@ -47,6 +47,7 @@
 
 .service {
   display: grid;
+  scroll-margin-top: 9rem; // keep the card clear of the sticky header when linked to
   grid-template-columns: 1fr 1fr;
   gap: 2rem;
   margin-bottom: 4rem;

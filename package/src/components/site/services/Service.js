@@ -7,12 +7,12 @@ import Button from "../../general/Button";
 const Service = ({ services = [] }) => {
     return (
         services.map((service, index) => {
-            const { friendlyTitle, shortDescription, url, mainImage, redirectCaption } = service;
+            const { friendlyTitle, shortDescription, url, slug, mainImage, redirectCaption } = service;
             const isReverse = index % 2 === 1;
             const pathToImage = getImage(mainImage);
 
             return (
-                <div className={"service"} key={index}>
+                <div className={"service"} id={slug} key={index}>
                     <div className={`service${isReverse ? "__reverse__image-col" : "__image-col"}`}>
                         <GatsbyImage
                             image={pathToImage}
