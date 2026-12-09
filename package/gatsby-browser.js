@@ -4,30 +4,57 @@ import Layout from "./src/components/layout/Layout";
 import "./src/sass/style.scss";
 
 // Before Dec 2026 the site was served without Cache-Control headers, so browsers
-// kept old copies of page data for weeks. Once per browser, re-download the data
-// for the first page opened so visitors see current content.
-const CACHE_REFRESH_KEY = "dn-cache-refresh-2026-12";
+// kept old copies of page data for weeks. The first version of this fix only
+// refreshed the first page a visitor opened, so other pages (for example
+// /services/) could still flash the new content and then fall back to the old.
+// Once per browser, re-download the page data for every page in the sitemap.
+// Files served since the fix are revalidated on every visit, so this is enough.
+const CACHE_REFRESH_KEY = "dn-cache-refresh-2026-12-all-pages";
 
 const pageDataUrl = (pathname) => {
   const path = pathname.replace(/^\/|\/$/g, "");
   return `/page-data/${path === "" ? "index" : path}/page-data.json`;
 };
 
+const reload = (url) => fetch(url, { cache: "reload" });
+
+const sitemapPaths = async () => {
+  try {
+    const res = await reload("/sitemap.xml");
+    if (!res.ok) return [];
+    const xml = await res.text();
+    return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
+      .map((m) => {
+        try {
+          return new URL(m[1].trim()).pathname;
+        } catch (e) {
+          return null;
+        }
+      })
+      .filter(Boolean);
+  } catch (e) {
+    return [];
+  }
+};
+
 export const onClientEntry = async () => {
   if (process.env.NODE_ENV !== "production") return;
   try {
     if (window.localStorage.getItem(CACHE_REFRESH_KEY)) return;
-    const reload = (url) => fetch(url, { cache: "reload" });
-    const [, pageRes] = await Promise.all([
+    const paths = new Set([window.location.pathname, ...(await sitemapPaths())]);
+    const hashes = new Set();
+    await Promise.all([
       reload("/page-data/app-data.json"),
-      reload(pageDataUrl(window.location.pathname)),
+      ...[...paths].map(async (path) => {
+        const res = await reload(pageDataUrl(path));
+        if (!res.ok) return;
+        const { staticQueryHashes = [] } = await res.json();
+        staticQueryHashes.forEach((hash) => hashes.add(hash));
+      }),
     ]);
-    if (pageRes.ok) {
-      const { staticQueryHashes = [] } = await pageRes.json();
-      await Promise.all(
-        staticQueryHashes.map((hash) => reload(`/page-data/sq/d/${hash}.json`))
-      );
-    }
+    await Promise.all(
+      [...hashes].map((hash) => reload(`/page-data/sq/d/${hash}.json`))
+    );
     window.localStorage.setItem(CACHE_REFRESH_KEY, "1");
   } catch (e) {
     // Never block the page over this.
