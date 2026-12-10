@@ -1,6 +1,6 @@
 // Small helpers shared by the blog page, article cards, series pages and articles.
 
-// Words in a Contentful rich-text JSON string, turned into minutes at ~220 words a minute.
+// Words in a Contentful rich-text JSON string, turned into minutes at ~200 words a minute.
 export const readMinutes = (raw) => {
   if (!raw) return null;
   let words = 0;
@@ -16,7 +16,7 @@ export const readMinutes = (raw) => {
   } catch (e) {
     return null;
   }
-  return Math.max(1, Math.round(words / 220));
+  return Math.max(1, Math.ceil(words / 200));
 };
 
 // The date an article counts as published: its publishDate, or when it was created.
