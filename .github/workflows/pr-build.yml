@@ -5,6 +5,9 @@ name: pr-build
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 defaults:
   run:
     working-directory: package
