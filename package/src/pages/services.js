@@ -2,7 +2,7 @@ import * as React from "react";
 import { graphql } from "gatsby";
 
 import "../sass/style.scss";
-import Head from "../components/general/Head";
+import SeoHead from "../components/general/Head";
 import PageIntro from "../components/site/pageIntro/PageIntro";
 import Services from "../components/site/services/Services";
 import Video from "../components/general/Video";
@@ -15,7 +15,6 @@ export default function ServicesPage({ data }) {
 
   return (
     <>
-      <Head pageTitle="Services Page" />
 
       <div className="template2">
         <Video src={file.url} title="Services" dark />
@@ -63,3 +62,5 @@ export const query = graphql`
     }
   }
 `;
+
+export const Head = () => <SeoHead pageTitle="Services Page" description="Four DataNexus core products: AI Safety Guard for Industrial Machines, AI Coding Tools Control Center, AI Data Guard and Answer Checker, and Practice Databases for AI Training." />;

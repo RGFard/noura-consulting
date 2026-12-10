@@ -3,7 +3,7 @@ import React from "react";
 import { graphql } from "gatsby";
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
 
-import Head from "../../components/general/Head";
+import SeoHead from "../../components/general/Head";
 import Video from "../../components/general/Video"
 import setupRichText from "../../utils/setupRichText";
 import Body from "../../components/site/blog/Body";
@@ -40,7 +40,6 @@ const BlogTemplate = ({ data }) => {
 
   return (
     <>
-      <Head pageTitle={friendlyTitle} />
 
       <main className="template2">
         {videoUrl ? (
@@ -76,6 +75,7 @@ export const query = graphql`
     contentfulBlog(slug: { eq: $slug }) {
       title
       friendlyTitle
+      shortDescription
       slug
       image {
         gatsbyImageData(
@@ -144,3 +144,10 @@ export const query = graphql`
 `;
 
 export default BlogTemplate;
+
+export const Head = ({ data }) => (
+  <SeoHead
+    pageTitle={data?.contentfulBlog?.friendlyTitle}
+    description={data?.contentfulBlog?.shortDescription}
+  />
+);

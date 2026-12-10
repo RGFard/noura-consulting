@@ -2,12 +2,11 @@ import * as React from "react";
 import { Link } from "gatsby";
 
 import "../sass/style.scss";
-import Head from "../components/general/Head";
+import SeoHead from "../components/general/Head";
 
 export default function ErrorPage() {
   return (
     <>
-      <Head pageTitle="Error Page" />
 
       <main className="template1">
         <section>
@@ -25,3 +24,5 @@ export default function ErrorPage() {
     </>
   );
 }
+
+export const Head = () => <SeoHead pageTitle="Error Page" />;

@@ -3,7 +3,7 @@ import { graphql } from "gatsby";
 import { useLocation } from "@reach/router";
 
 import "../sass/style.scss";
-import Head from "../components/general/Head";
+import SeoHead from "../components/general/Head";
 import PageIntro from "../components/site/pageIntro/PageIntro";
 import Blogs from "../components/site/blog/Blogs";
 import Services from "../components/site/services/Services";
@@ -17,7 +17,6 @@ export default function HomePage({ data }) {
 
   return (
     <>
-      <Head pageTitle="Home Page" />
 
       <div className="template2">
         <Video src={homeTopBannerVideo} dark />
@@ -80,3 +79,5 @@ export const query = graphql`
     }
   }
 `;
+
+export const Head = () => <SeoHead pageTitle="Home Page" description="DataNexus core builds products that keep AI under control, before and after it goes live: safety for AI on industrial machines, spend control for AI coding tools, data guards for AI answers, and practice databases for AI agents." />;
