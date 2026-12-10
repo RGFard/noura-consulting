@@ -1,0 +1,62 @@
+name: pr-build
+
+# Builds the site for every pull request (nothing is deployed), so a change can be
+# checked before it is merged. The built site is kept for 3 days as a download.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: package
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g gatsby-cli
+      - run: npm install
+      - run: npm run build
+        env:
+          CONTENTFUL_API_KEY: ${{ secrets.CONTENTFUL_API_KEY }}
+          GATSBY_SECRET_PHRASE: ${{ secrets.GATSBY_SECRET_PHRASE }}
+          GATSBY_FORMSPREE_FORM_ID_ENCRYPTED: ${{ secrets.GATSBY_FORMSPREE_FORM_ID_ENCRYPTED }}
+          GATSBY_RECAPTCHA_SITE_KEY: ${{ secrets.GATSBY_RECAPTCHA_SITE_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: package/public
+          retention-days: 3
+      # Screenshots of key pages, printed into the log so they can be reviewed
+      # without downloading the build (only for Claude's preview branches).
+      - name: Preview screenshots
+        if: startsWith(github.head_ref, 'claude/')
+        working-directory: /tmp
+        run: |
+          (cd $GITHUB_WORKSPACE/package/public && python3 -m http.server 8000 >/dev/null 2>&1 &)
+          npm init -y >/dev/null && npm i playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          cat > shot.js <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const b = await chromium.launch();
+            const pages = (process.env.PAGES || '/blog/').split(',');
+            for (const p of pages) {
+              const pg = await b.newPage({ viewport: { width: 1280, height: 900 } });
+              await pg.goto('http://localhost:8000' + p, { waitUntil: 'networkidle' }).catch(() => {});
+              await pg.waitForTimeout(1500);
+              const buf = await pg.screenshot({ fullPage: true, type: 'jpeg', quality: 60 });
+              console.log('=====SHOT ' + p + ' ' + buf.toString('base64') + ' END=====');
+              await pg.close();
+            }
+            await b.close();
+          })();
+          JS
+          node shot.js
+        env:
+          PAGES: /blog/,/blog/ai-without-integration-is-just-hype/,/

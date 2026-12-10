@@ -1,17 +1,13 @@
 import * as React from "react";
-import { useLocation } from "@reach/router";
 import { graphql } from "gatsby";
 
 import "../sass/style.scss";
 import SeoHead from "../components/general/Head";
-import Blogs from "../components/site/blog/Blogs";
+import BlogIndex from "../components/site/blog/BlogIndex";
 import Video from "../components/general/Video";
 import PageIntro from "../components/site/pageIntro/PageIntro";
 
 export default function BlogPage({ data }) {
-
-  const { pathname } = useLocation();
-  const footerButton = pathname.replace(/\//g, "") === "";
 
   const {
     file
@@ -26,9 +22,7 @@ export default function BlogPage({ data }) {
 
       <PageIntro intro={data.contentfulPageIntro} />
 
-      <Blogs
-        footerButton={footerButton}
-      />
+      <BlogIndex />
     </>
   );
 }

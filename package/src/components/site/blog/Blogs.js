@@ -4,6 +4,7 @@ import { useStaticQuery, graphql } from "gatsby";
 import BlogGrid from "./BlogGrid";
 import Button from "../../general/Button";
 import { CaptionContext } from "../../../context/CaptionContext";
+import { readMinutes, byNewest } from "../../../utils/blogMeta";
 
 const query = graphql`
 {
@@ -13,7 +14,18 @@ const query = graphql`
     nodes {
       order
       friendlyTitle
+      slug
       url
+      category
+      seriesPart
+      publishDate
+      createdAt
+      series {
+        ... on ContentfulBlogSeries {
+          title
+          slug
+        }
+      }
       redirectCaption
       shortDescription
       mainDescription {
@@ -41,7 +53,10 @@ const Blogs = ({ footerButton = false, limit }) => {
     combinedButtonUrl
   } = blogCaptions;
 
-  const allBlogs = data?.allContentfulBlog?.nodes ?? [];
+  // Newest first, with reading time worked out from the article text.
+  const allBlogs = (data?.allContentfulBlog?.nodes ?? [])
+    .map((b) => ({ ...b, readMinutes: readMinutes(b.mainDescription?.raw) }))
+    .sort(byNewest);
 
   const blogs =
     typeof limit === "number"
