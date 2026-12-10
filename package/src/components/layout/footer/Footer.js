@@ -30,7 +30,7 @@ const Footer = ({ siteMetadata, icons }) => {
         <div className="footer__item-title">about</div>
         <div className="footer__item-about">
           <p>
-            {siteMetadata.title}; {siteMetadata.description}
+            {siteMetadata.description}
           </p>
           <div className="footer__item-about-footer">
             <Button
