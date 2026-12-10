@@ -30,3 +30,30 @@ jobs:
           name: site
           path: package/public
           retention-days: 3
+      # Screenshots of key pages, printed into the log so they can be reviewed
+      # without downloading the build (only for Claude's preview branches).
+      - name: Preview screenshots
+        if: startsWith(github.head_ref, 'claude/')
+        working-directory: /tmp
+        run: |
+          (cd $GITHUB_WORKSPACE/package/public && python3 -m http.server 8000 >/dev/null 2>&1 &)
+          npm init -y >/dev/null && npm i playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          cat > shot.js <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const b = await chromium.launch();
+            const pages = (process.env.PAGES || '/blog/').split(',');
+            for (const p of pages) {
+              const pg = await b.newPage({ viewport: { width: 1280, height: 900 } });
+              await pg.goto('http://localhost:8000' + p, { waitUntil: 'networkidle' }).catch(() => {});
+              await pg.waitForTimeout(1500);
+              const buf = await pg.screenshot({ fullPage: true, type: 'jpeg', quality: 60 });
+              console.log('=====SHOT ' + p + ' ' + buf.toString('base64') + ' END=====');
+              await pg.close();
+            }
+            await b.close();
+          })();
+          JS
+          node shot.js
+        env:
+          PAGES: /blog/,/blog/ai-without-integration-is-just-hype/,/
