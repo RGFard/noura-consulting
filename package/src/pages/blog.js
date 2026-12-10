@@ -3,7 +3,7 @@ import { useLocation } from "@reach/router";
 import { graphql } from "gatsby";
 
 import "../sass/style.scss";
-import Head from "../components/general/Head";
+import SeoHead from "../components/general/Head";
 import Blogs from "../components/site/blog/Blogs";
 import Video from "../components/general/Video";
 import PageIntro from "../components/site/pageIntro/PageIntro";
@@ -19,7 +19,6 @@ export default function BlogPage({ data }) {
 
   return (
     <>
-      <Head pageTitle="Blog Page" />
 
       <div className="template2">
         <Video src={file.url} title="Blog" dark />
@@ -68,3 +67,5 @@ query BlogPageData {
     }      
   }
 `;
+
+export const Head = () => <SeoHead pageTitle="Blog Page" description="Articles from DataNexus core on AI, data, and keeping AI under control at work." />;

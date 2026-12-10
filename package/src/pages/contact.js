@@ -2,7 +2,7 @@ import * as React from "react";
 import { graphql } from "gatsby";
 
 import "../sass/style.scss";
-import Head from "../components/general/Head";
+import SeoHead from "../components/general/Head";
 import Video from "../components/general/Video";
 import ContactForm from "../components/general/ContactForm";
 
@@ -14,7 +14,6 @@ export default function ContactPage({ data }) {
 
   return (
     <>
-      <Head pageTitle="Contact Page" />
 
       <main className="template2">
         <Video src={file.url} title="Contact Us" dark />
@@ -44,3 +43,5 @@ query ContactPageData {
     }      
   }
 `;
+
+export const Head = () => <SeoHead pageTitle="Contact Page" description="Contact DataNexus core about early access to our AI control products and practice databases." />;

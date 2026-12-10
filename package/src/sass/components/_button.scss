@@ -12,3 +12,20 @@
     }
   }
 }
+
+// Buttons that are links (see Button.js) must look like the old <button>s.
+a.btn__specs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  text-decoration: none;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: normal;
+  color: $color-white;
+
+  &:visited,
+  &:hover {
+    color: $color-white;
+  }
+}

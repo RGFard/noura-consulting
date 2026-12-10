@@ -2,13 +2,12 @@ import * as React from "react";
 import { Link } from "gatsby";
 
 import "../sass/style.scss";
-import Head from "../components/general/Head";
+import SeoHead from "../components/general/Head";
 import underConstructionImage from "../assets/images/under-construction.jpg";
 
 export default function UnderConstructionPage() {
   return (
     <>
-      <Head pageTitle="Under Construction Page" />
 
       <main className="template1">
         <section>
@@ -34,3 +33,5 @@ export default function UnderConstructionPage() {
     </>
   );
 }
+
+export const Head = () => <SeoHead pageTitle="Under Construction Page" />;

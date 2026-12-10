@@ -2,7 +2,7 @@ import * as React from "react";
 import { graphql } from "gatsby";
 
 import "../sass/style.scss";
-import Head from "../components/general/Head";
+import SeoHead from "../components/general/Head";
 import setupRichText from "../utils/setupRichText";
 import Video from "../components/general/Video";
 import PageIntro from "../components/site/pageIntro/PageIntro";
@@ -23,7 +23,6 @@ const AboutPage = ({ data }) => {
 
   return (
     <>
-      <Head pageTitle="About Page" />
 
       <div className="template2">
         <Video src={file.url} title="About" dark />
@@ -86,3 +85,5 @@ query AboutPageData {
 `;
 
 export default AboutPage;
+
+export const Head = () => <SeoHead pageTitle="About Page" description="About DataNexus core: we build the checks, limits and records that let companies put AI to work safely, before and after it goes live." />;

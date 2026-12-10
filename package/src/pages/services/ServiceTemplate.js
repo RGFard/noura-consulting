@@ -2,7 +2,7 @@ import React from "react";
 import { graphql } from "gatsby";
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
 
-import Head from "../../components/general/Head";
+import SeoHead from "../../components/general/Head";
 import Video from "../../components/general/Video";
 import setupRichText from "../../utils/setupRichText";
 import PageIntro from "../../components/site/pageIntro/PageIntro";
@@ -47,7 +47,6 @@ const ServiceTemplate = ({ data }) => {
 
   return (
     <>
-      <Head pageTitle={friendlyTitle} />
 
       <main className="template2">
         {videoUrl ? (
@@ -89,6 +88,7 @@ export const query = graphql`
     contentfulService(slug: { eq: $slug }) {
       title
       friendlyTitle
+      shortDescription
       slug
       mainImage {
         gatsbyImageData(
@@ -159,3 +159,10 @@ export const query = graphql`
 `;
 
 export default ServiceTemplate;
+
+export const Head = ({ data }) => (
+  <SeoHead
+    pageTitle={data?.contentfulService?.friendlyTitle}
+    description={data?.contentfulService?.shortDescription}
+  />
+);
