@@ -1,0 +1,348 @@
+// Blog series, archive and article navigation.
+// Sizes are in px on purpose: the site's root font size is 30% (rem differs
+// between Chrome and Safari), and px keeps these blocks the same everywhere.
+
+$series-violet: #3b2a7a;
+$chip-bg: #e6f6f9;
+$chip-text: #087a8f;
+$line: #e6e3df;
+
+.blogChip {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: $chip-bg;
+  color: $chip-text;
+  font-family: $font-primary;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+a.blogChip:hover { background: darken($chip-bg, 4%); }
+
+.blogCard__meta {
+  font-family: $font-primary;
+  font-size: 15px;
+  color: $color-grey-light-2;
+  margin-top: -8px;
+}
+
+.blogIndex {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 0 80px;
+}
+
+.blogSection {
+  margin-top: 70px;
+
+  &__title {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  &__subtitle {
+    font-family: $font-primary;
+    font-size: 19px;
+    color: $color-grey-light-2;
+    margin-top: 12px;
+  }
+}
+
+.blogGrid--index {
+  margin-top: 0;
+  gap: 40px;
+
+  @supports (-webkit-hyphens: none) { gap: 40px; }
+}
+
+// ----- Series card on the blog page -----
+.seriesCard {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fafbfc;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  margin-bottom: 36px;
+
+  @media (max-width: $bp-medium) { grid-template-columns: 1fr; }
+
+  &__cover {
+    position: relative;
+    min-height: 300px;
+    display: flex;
+    align-items: flex-end;
+    padding: 36px;
+    text-decoration: none;
+    background: linear-gradient(135deg, #1d1440 0%, $series-violet 40%, #0ca9c5 100%);
+  }
+
+  &__image {
+    position: absolute !important;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    img { object-fit: cover; }
+  }
+
+  &__coverText {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #fff;
+    font-family: $font-primary;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  &__eyebrow {
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  &__name {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  &__body {
+    padding: 36px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  &__text {
+    font-family: $font-primary;
+    font-size: 19px;
+    line-height: 1.6;
+    color: $color-grey-dark-2;
+  }
+
+  &__latest {
+    font-family: $font-primary;
+    font-size: 17px;
+    color: $color-grey-dark-1;
+    border-left: 3px solid $color-secondary;
+    padding-left: 14px;
+  }
+
+  &__button {
+    @include btn($color-secondary);
+    &:hover { @include btn($color-secondary-dark); }
+  }
+}
+
+// ----- Archive list -----
+.blogArchive {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  @media (max-width: $bp-medium) { grid-template-columns: 1fr; }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    border: 1px solid $line;
+    border-radius: 12px;
+    background: #fff;
+    text-decoration: none;
+    font-family: $font-primary;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      border-color: $color-secondary;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+  }
+
+  &__title { font-size: 18px; color: $color-grey-dark-1; }
+  &__read { font-size: 17px; font-weight: 700; color: $color-tertiary; white-space: nowrap; }
+}
+
+// ----- Series page -----
+.seriesPage {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 36px 0 90px;
+  font-family: $font-primary;
+
+  &__crumbs {
+    font-size: 16px;
+    color: $chip-text;
+    margin-bottom: 20px;
+    a { color: $chip-text; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  }
+
+  &__header {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 36px;
+
+    @media (max-width: $bp-medium) { grid-template-columns: 1fr; }
+  }
+
+  &__cover {
+    position: relative;
+    min-height: 240px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1d1440 0%, $series-violet 45%, #0ca9c5 100%);
+  }
+
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  &__title {
+    font-size: 46px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: $color-grey-dark-1;
+  }
+
+  &__text {
+    font-size: 19px;
+    line-height: 1.6;
+    color: $color-grey-dark-2;
+  }
+}
+
+.seriesParts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__item {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    gap: 24px;
+    align-items: center;
+    padding: 22px 26px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+
+    @media (max-width: $bp-small) {
+      grid-template-columns: 48px 1fr;
+      .seriesParts__button { display: none; }
+    }
+
+    &--soon {
+      opacity: 0.6;
+      .seriesParts__num { background: #cfd8e0; }
+    }
+  }
+
+  &__num {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: $color-secondary;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @media (max-width: $bp-small) { width: 44px; height: 44px; font-size: 18px; }
+  }
+
+  &__title {
+    font-size: 22px;
+    font-weight: 700;
+    color: $color-grey-dark-1;
+    text-decoration: none;
+  }
+  a.seriesParts__title:hover { color: $chip-text; }
+
+  &__meta { font-size: 15px; color: $color-grey-light-2; margin-top: 2px; }
+  &__text { font-size: 17px; color: $color-grey-dark-2; margin-top: 6px; line-height: 1.5; }
+
+  &__button {
+    @include btn($color-tertiary);
+    &:hover { @include btn($color-tertiary-dark); }
+  }
+}
+
+// ----- On each article -----
+.articleBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  max-width: 1240px;
+  margin: 10px auto 0;
+  padding: 0 5rem;
+
+  &__meta {
+    font-family: $font-primary;
+    font-size: 15px;
+    color: $color-grey-light-2;
+  }
+}
+
+.articleLinkedin {
+  max-width: 1240px;
+  margin: 10px auto 0;
+  padding: 0 5rem;
+  font-family: $font-primary;
+  font-size: 16px;
+  font-style: italic;
+  color: $color-grey-light-2;
+  a { color: $chip-text; }
+}
+
+.articleNav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 1240px;
+  margin: 40px auto 80px;
+  padding: 0 5rem;
+
+  @media (max-width: $bp-small) { grid-template-columns: 1fr; }
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 22px;
+    border: 1px solid $line;
+    border-radius: 12px;
+    text-decoration: none;
+    font-family: $font-primary;
+    background: #fff;
+    transition: border-color 0.2s;
+
+    &:hover { border-color: $color-secondary; }
+
+    &--next { text-align: right; align-items: flex-end; }
+    &--soon { opacity: 0.6; }
+  }
+
+  &__label { font-size: 15px; font-weight: 700; color: $chip-text; }
+  &__title { font-size: 18px; color: $color-grey-dark-1; }
+}

@@ -59,6 +59,20 @@ exports.createPages = async ({ graphql, actions }) => {
       allContentfulBlog {
         nodes {
           slug
+          friendlyTitle
+          seriesPart
+          series {
+            ... on ContentfulBlogSeries {
+              slug
+              title
+              plannedParts
+            }
+          }
+        }
+      }
+      allContentfulBlogSeries {
+        nodes {
+          slug
         }
       }
     }
@@ -86,12 +100,52 @@ exports.createPages = async ({ graphql, actions }) => {
     });
   });
 
-  result.data.allContentfulBlog.nodes.forEach((blog) => {
+  const blogs = result.data.allContentfulBlog.nodes;
+
+  // Parts of each series, in order, for "Part X of Y" and Previous / Next links.
+  const partsBySeries = {};
+  blogs.forEach((b) => {
+    if (b.series && b.series.slug) {
+      (partsBySeries[b.series.slug] = partsBySeries[b.series.slug] || []).push(b);
+    }
+  });
+  Object.values(partsBySeries).forEach((list) =>
+    list.sort((a, b) => (a.seriesPart || 0) - (b.seriesPart || 0))
+  );
+  const link = (b) =>
+    b ? { title: b.friendlyTitle, url: `/blog/${b.slug}`, part: b.seriesPart || null } : null;
+
+  blogs.forEach((blog) => {
+    let seriesNav = null;
+    if (blog.series && blog.series.slug) {
+      const list = partsBySeries[blog.series.slug];
+      const i = list.findIndex((b) => b.slug === blog.slug);
+      seriesNav = {
+        title: blog.series.title,
+        url: `/blog/series/${blog.series.slug}`,
+        part: blog.seriesPart || i + 1,
+        total: Math.max(blog.series.plannedParts || 0, list.length),
+        prev: link(list[i - 1]),
+        next: link(list[i + 1]),
+      };
+    }
     createPage({
       path: `/blog/${blog.slug}`,
       component: blogTemplate,
       context: {
         slug: blog.slug,
+        seriesNav,
+      },
+    });
+  });
+
+  const seriesTemplate = path.resolve("./src/templates/SeriesTemplate.js");
+  result.data.allContentfulBlogSeries.nodes.forEach((series) => {
+    createPage({
+      path: `/blog/series/${series.slug}`,
+      component: seriesTemplate,
+      context: {
+        slug: series.slug,
       },
     });
   });
