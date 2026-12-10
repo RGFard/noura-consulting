@@ -46,9 +46,13 @@ jobs:
           aws s3 sync public s3://${{ secrets.AWS_S3_BUCKET_NAME }}/ \
             --exclude "*" --include "*.js" --include "*.css" --exclude "sw.js" \
             --cache-control "public, max-age=31536000, immutable"
+          # --delete removes pages and page data that are no longer in the build
+          # (for example unpublished blog posts or services), so old links stop working.
+          # Only HTML and page-data files are removed; anything that must stay on the
+          # site (such as a search-engine verification file) belongs in package/static/.
           aws s3 sync public s3://${{ secrets.AWS_S3_BUCKET_NAME }}/ \
             --exclude "*" --include "*.html" --include "page-data/*" --include "sw.js" \
-            --cache-control "public, max-age=0, must-revalidate"
+            --cache-control "public, max-age=0, must-revalidate" --delete
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
