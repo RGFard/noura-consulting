@@ -150,3 +150,38 @@ exports.createPages = async ({ graphql, actions }) => {
     });
   });
 };
+
+/**
+ * -----------------------------------------
+ * 3️⃣ Blog series fields
+ * -----------------------------------------
+ * gatsby-source-contentful only infers fields from content that exists, so the
+ * series fields are declared here. The build then works before the first series
+ * or series article is published.
+ */
+exports.createSchemaCustomization = ({ actions }) => {
+  actions.createTypes(`
+    type contentfulBlogSeriesDescriptionTextNode implements Node {
+      description: String
+    }
+
+    type ContentfulBlogSeries implements ContentfulReference & ContentfulEntry & Node {
+      title: String
+      slug: String
+      schedule: String
+      plannedParts: Int
+      order: Int
+      description: contentfulBlogSeriesDescriptionTextNode @link(by: "id", from: "description___NODE")
+      coverImage: ContentfulAsset @link(by: "id", from: "coverImage___NODE")
+    }
+
+    type ContentfulBlog implements ContentfulReference & ContentfulEntry & Node {
+      seriesPart: Int
+      category: String
+      linkedinUrl: String
+      publishDate: Date @dateformat
+      createdAt: Date @dateformat
+      series: ContentfulBlogSeries @link(by: "id", from: "series___NODE")
+    }
+  `);
+};
