@@ -47,6 +47,22 @@
 
   <!-- Blog posts -->
   <url>
+    <loc>https://datanexuscore.com/blog/series/why-big-tech-buys-ai</loc>
+  </url>
+
+  <url>
+    <loc>https://datanexuscore.com/blog/why-nvidia-bought-illumex</loc>
+  </url>
+
+  <url>
+    <loc>https://datanexuscore.com/blog/why-stripe-bought-openrouter</loc>
+  </url>
+
+  <url>
+    <loc>https://datanexuscore.com/blog/why-palo-alto-networks-bought-koi</loc>
+  </url>
+
+  <url>
     <loc>https://datanexuscore.com/blog/how-poor-data-quality-drains-profit</loc>
   </url>
 
