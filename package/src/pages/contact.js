@@ -26,7 +26,7 @@ export default function ContactPage({ data }) {
               tell us what you're working on. We usually reply within one business day.
             </p>
             <div className="contactPage__ways">
-              <a className="contactWay" href="mailto:contact@datanexuscore.com">
+              <a className="contactWay" href="mailto:contact@datanexuscore.com?subject=Enquiry%20from%20datanexuscore.com">
                 <span className="contactWay__icon contactWay__icon--email">@</span>
                 <span>
                   <b className="contactWay__title">Email</b>
