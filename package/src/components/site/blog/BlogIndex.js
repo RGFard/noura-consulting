@@ -7,7 +7,7 @@ import BlogGrid from "./BlogGrid";
 import Button from "../../general/Button";
 import { readMinutes, byNewest, blogUrl, seriesUrl } from "../../../utils/blogMeta";
 
-const LATEST_COUNT = 3;
+const LATEST_COUNT = 9;
 
 const query = graphql`
 {

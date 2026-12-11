@@ -139,6 +139,23 @@ a.blogChip:hover { background: darken($chip-bg, 4%); }
     @include btn($color-secondary);
     &:hover { @include btn($color-secondary-dark); }
   }
+
+  // "Read the series" is longer than the site's fixed-width buttons
+  // (Safari shrinks those to ~86px), so size this one to its text.
+  a.seriesCard__button,
+  a.seriesCard__button.btn__specs {
+    width: auto;
+    height: 48px;
+    padding: 0 28px;
+    font-size: 20px;
+    white-space: nowrap;
+    border-radius: 12px;
+
+    @supports (-webkit-hyphens: none) {
+      width: auto;
+      height: 48px;
+    }
+  }
 }
 
 // ----- Archive list -----
