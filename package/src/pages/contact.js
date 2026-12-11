@@ -18,7 +18,35 @@ export default function ContactPage({ data }) {
       <main className="template2">
         <Video src={file.url} title="Contact Us" dark />
 
-        <ContactForm />
+        <section className="contactPage">
+          <div className="contactPage__info">
+            <h2 className="contactPage__heading">Talk to us about keeping your AI under control</h2>
+            <p className="contactPage__lead">
+              Whether you're testing AI before launch or need guardrails on systems already live,
+              tell us what you're working on. We usually reply within one business day.
+            </p>
+            <div className="contactPage__ways">
+              <a className="contactWay" href="mailto:contact@datanexuscore.com">
+                <span className="contactWay__icon contactWay__icon--email">@</span>
+                <span>
+                  <b className="contactWay__title">Email</b>
+                  <span className="contactWay__text">contact@datanexuscore.com</span>
+                </span>
+              </a>
+              <a className="contactWay" href="https://www.linkedin.com/company/datanexuscore" target="_blank" rel="noopener noreferrer">
+                <span className="contactWay__icon contactWay__icon--linkedin">in</span>
+                <span>
+                  <b className="contactWay__title">LinkedIn</b>
+                  <span className="contactWay__text">Follow the "Why Big Tech Buys AI" series and message us there</span>
+                </span>
+              </a>
+            </div>
+            <p className="contactPage__note">
+              Early access to our products and practice databases is open. Mention it in your message.
+            </p>
+          </div>
+          <ContactForm />
+        </section>
       </main>
     </>
   );

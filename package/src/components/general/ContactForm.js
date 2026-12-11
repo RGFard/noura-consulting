@@ -9,40 +9,40 @@ export default function ContactForm() {
 
   if (state.succeeded) {
     return (
-      <section className="template2__section--body">
-        <p className="template2__section--form-result">Thank you for your submission!</p>
-        <br />
-        <Button specifiedClass="template2__section--button" wide={true} caption="Send another message" url="reload" />
-        <br />
-        <Button specifiedClass="template2__section--button" wide={true} caption="Go home" url="/" />
-      </section>);
+      <div className="contactCard">
+        <h3 className="contactCard__title">Thank you, your message is on its way.</h3>
+        <p className="contactCard__sub">We usually reply within one business day.</p>
+        <div className="contactCard__actions">
+          <button type="button" className="contactCard__submit" onClick={() => window.location.reload()}>Send another message</button>
+          <Button specifiedClass="contactCard__link" caption="Go home" url="/" />
+        </div>
+      </div>
+    );
   }
 
   return (
-    <section className="template2__section--body">
-      <p className="template2__section--form-result">We will respond within 24 hours upon submittion of a successful message.</p>
-      <br /><br /><br /><br />
-      <form className="template2__section--form" onSubmit={handleSubmit}>
-
+    <div className="contactCard">
+      <h3 className="contactCard__title">Send a message</h3>
+      <p className="contactCard__sub">Goes straight to our inbox.</p>
+      <form className="contactCard__form" onSubmit={handleSubmit}>
         <label htmlFor="name">Name</label>
-        <input type="text" name="name" id="name" maxLength="50" className="template2__section--form-input" key="input-1" />
+        <input type="text" name="name" id="name" maxLength="50" autoComplete="name" />
 
-        <label htmlFor="email">Email <label htmlFor="asteric" className="template2__section--form-error">*</label></label>
-        <div>
-          <ValidationError prefix="This" field="email" errors={state.errors} className="template2__section--form-error" />
-          <input type="text" name="email" id="email" maxLength="50" className="template2__section--form-input" required />
-        </div>
+        <label htmlFor="email">Email <span className="contactCard__req">*</span></label>
+        <input type="email" name="email" id="email" maxLength="80" autoComplete="email" required />
+        <ValidationError prefix="This" field="email" errors={state.errors} className="contactCard__error" />
 
-        <label htmlFor="message">Message <label htmlFor="asteric" className="template2__section--form-error">*</label></label>
-        <div>
-          <textarea name="message" id="message" maxLength="550" className="template2__section--form-input template2__section--form-textarea" required />
-        </div>
-        <div>
-          <ValidationError errors={state.errors} className="template2__section--form-error" />
-          <Button specifiedClass="template2__section--button" caption="Submit" submit="submit" state={state} url="submit" />
-        </div>
+        <label htmlFor="company">Company</label>
+        <input type="text" name="company" id="company" maxLength="80" autoComplete="organization" />
+
+        <label htmlFor="message">Message <span className="contactCard__req">*</span></label>
+        <textarea name="message" id="message" maxLength="1500" rows="5" required />
+        <ValidationError errors={state.errors} className="contactCard__error" />
+
+        <button type="submit" className="contactCard__submit" disabled={state.submitting}>
+          {state.submitting ? "Sending..." : "Send message"}
+        </button>
       </form>
-    </section>
+    </div>
   );
 }
-

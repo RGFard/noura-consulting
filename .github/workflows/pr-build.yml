@@ -59,4 +59,4 @@ jobs:
           JS
           node shot.js
         env:
-          PAGES: /blog/,/blog/ai-without-integration-is-just-hype/,/
+          PAGES: /contact/,/blog/,/
