@@ -143,6 +143,16 @@ export const articleJsonLd = ({
     : {}),
 });
 
+export const faqJsonLd = (faqs) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+});
+
 // Descriptions longer than `max` characters are cut at the end of a sentence or word
 // (Google shows about 155 characters and adds "..." itself, so mild overruns are kept).
 export const metaDescription = (text, max = 200) => {

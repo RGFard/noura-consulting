@@ -1,11 +1,17 @@
 import * as React from "react";
 import { useForm, ValidationError } from "@formspree/react";
 import { decrypt } from "../../utils/crypto";
+import { trackLead } from "../../utils/analytics";
 
 import Button from "../general/Button";
 
 export default function ContactForm() {
   const [state, handleSubmit] = useForm(decrypt(process.env.GATSBY_FORMSPREE_FORM_ID_ENCRYPTED));
+
+  // Count each successful send once as a lead in Google Analytics.
+  React.useEffect(() => {
+    if (state.succeeded) trackLead("contact_form");
+  }, [state.succeeded]);
 
   if (state.succeeded) {
     return (
