@@ -3,7 +3,8 @@ import React from "react";
 import VideoIntro from "../../../components/general/VideoIntro";
 import setupRichText from "../../../utils/setupRichText";
 
-const PageIntro = ({ intro }) => {
+// The intro title is the page's main heading (h1) unless the page has its own.
+const PageIntro = ({ intro, headingLevel = 1 }) => {
   // Guard: render nothing if data isn't ready
   if (!intro) return null;
 
@@ -14,6 +15,7 @@ const PageIntro = ({ intro }) => {
     video,
   } = intro;
 
+  const Heading = headingLevel === 1 ? "h1" : "h2";
   const bodyDescription = setupRichText(description);
 
   return (
@@ -22,9 +24,9 @@ const PageIntro = ({ intro }) => {
         {/* left column */}
         <div className="pageIntro__col pageIntro__col--left">
           <div className="pageIntro__title">
-            <h2 className="heading-2 heading-2--dark">
+            <Heading className="heading-2 heading-2--dark">
               {friendlyTitle}
-            </h2>
+            </Heading>
           </div>
 
           <div className="pageIntro__text body-text">
@@ -37,7 +39,7 @@ const PageIntro = ({ intro }) => {
           <VideoIntro
             src={video?.file?.url}
             imageUrl={image?.file?.url}
-            description={description}
+            description={friendlyTitle}
           />
         </div>
       </div>

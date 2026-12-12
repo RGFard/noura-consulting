@@ -34,4 +34,4 @@ export default function UnderConstructionPage() {
   );
 }
 
-export const Head = () => <SeoHead pageTitle="Under Construction Page" />;
+export const Head = ({ location }) => <SeoHead path={location.pathname} pageTitle="Coming Soon" noindex />;

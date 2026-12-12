@@ -13,21 +13,13 @@ const VideoIntro = ({ src, imageUrl, description }) => {
         >
           <source src={src} type="video/mp4" />
 
-          {/* Accessibility: captions */}
-          <track
-            kind="captions"
-            srcLang="en"
-            src="/captions/placeholder.vtt"
-            default
-          />
-
           Your browser does not support the video tag.
         </video>
       ) : (
         <img
           className="videoIntro__video"
           src={imageUrl}
-          alt={description}
+          alt={description || ""}
         />
       )}
     </div>

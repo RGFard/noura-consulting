@@ -63,4 +63,11 @@ export const query = graphql`
   }
 `;
 
-export const Head = () => <SeoHead pageTitle="Services Page" description="Four DataNexus core products: AI Safety Guard for Industrial Machines, AI Coding Tools Control Center, AI Data Guard and Answer Checker, and Practice Databases for AI Training." />;
+export const Head = ({ location }) => (
+  <SeoHead
+    path={location.pathname}
+    breadcrumbs={[{ name: "Services", path: "/services/" }]}
+    pageTitle="AI Governance and Safety Products"
+    description="AI governance and safety products from DataNexus core: AI Safety Guard for Industrial Machines, AI Coding Tools Control Center, AI Data Guard and Answer Checker, and Practice Databases for AI Training."
+  />
+);;

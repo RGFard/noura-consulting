@@ -51,7 +51,10 @@ export default function PricingPage({ data }) {
   return (
     <main className="template2">
       {videoUrl ? (
-        <Video src={videoUrl} title="Early Access" dark />
+        <>
+          <h1 className="container__hidden">Pricing and Early Access</h1>
+          <Video src={videoUrl} title="Early Access" dark />
+        </>
       ) : (
         <section className="pricingHero">
           <h1 className="pricingHero__title">Early Access</h1>
@@ -149,4 +152,4 @@ query PricingPageData {
   }
 `;
 
-export const Head = () => <SeoHead pageTitle="Pricing and Early Access" description="DataNexus core products are in development. Join as a design partner, run a short pilot and lock in founding-customer pricing." />;
+export const Head = ({ location }) => <SeoHead path={location.pathname} breadcrumbs={[{ name: "Pricing", path: "/pricing/" }]} pageTitle="Pricing and Early Access" description="DataNexus core products are in development. Join as a design partner, run a short pilot and lock in founding-customer pricing." />;

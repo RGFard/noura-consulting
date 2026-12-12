@@ -9,7 +9,8 @@ import setupRichText from "../../utils/setupRichText";
 import Body from "../../components/site/blog/Body";
 import PageIntro from "../../components/site/pageIntro/PageIntro";
 import { Link } from "gatsby";
-import { readMinutes, metaLine } from "../../utils/blogMeta";
+import { readMinutes, metaLine, articleDate } from "../../utils/blogMeta";
+import { articleJsonLd, metaDescription } from "../../utils/seo";
 
 const SeriesBar = ({ nav, meta }) => (
   <div className="articleBar">
@@ -138,12 +139,16 @@ export const query = graphql`
       linkedinUrl
       publishDate
       createdAt
+      updatedAt
       image {
         gatsbyImageData(
           layout: CONSTRAINED
           placeholder: DOMINANT_COLOR
         )
         description
+        file {
+          url
+        }
       }
       video {
         file {
@@ -206,9 +211,40 @@ export const query = graphql`
 
 export default BlogTemplate;
 
-export const Head = ({ data }) => (
-  <SeoHead
-    pageTitle={data?.contentfulBlog?.friendlyTitle}
-    description={data?.contentfulBlog?.shortDescription}
-  />
-);
+export const Head = ({ data, location, pageContext }) => {
+  const blog = data?.contentfulBlog;
+  const headline = blog?.friendlyTitle;
+  const description = metaDescription(blog?.shortDescription);
+  const image = blog?.image?.file?.url;
+  const published = articleDate(blog);
+  const series = pageContext?.seriesNav
+    ? { title: pageContext.seriesNav.title, path: pageContext.seriesNav.url }
+    : null;
+  return (
+    <SeoHead
+      path={location.pathname}
+      pageTitle={headline}
+      description={description}
+      image={image}
+      imageAlt={blog?.image?.description || headline}
+      type="article"
+      article={{ publishedTime: published, modifiedTime: blog?.updatedAt }}
+      breadcrumbs={[
+        { name: "Blog", path: "/blog/" },
+        ...(series ? [{ name: series.title, path: series.path }] : []),
+        { name: headline, path: location.pathname },
+      ]}
+      jsonLd={[
+        articleJsonLd({
+          headline,
+          description,
+          path: location.pathname,
+          image,
+          datePublished: published,
+          dateModified: blog?.updatedAt,
+          series,
+        }),
+      ]}
+    />
+  );
+};
