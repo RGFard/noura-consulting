@@ -25,4 +25,4 @@ export default function ErrorPage() {
   );
 }
 
-export const Head = () => <SeoHead pageTitle="Error Page" />;
+export const Head = ({ location }) => <SeoHead path={location.pathname} pageTitle="Page Not Found" noindex />;

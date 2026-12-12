@@ -20,7 +20,7 @@ export default function ContactPage({ data }) {
 
         <section className="contactPage">
           <div className="contactPage__info">
-            <h2 className="contactPage__heading">Talk to us about keeping your AI under control</h2>
+            <h1 className="contactPage__heading">Talk to us about keeping your AI under control</h1>
             <p className="contactPage__lead">
               Whether you're testing AI before launch or need guardrails on systems already live,
               tell us what you're working on. We usually reply within one business day.
@@ -72,4 +72,4 @@ query ContactPageData {
   }
 `;
 
-export const Head = () => <SeoHead pageTitle="Contact Page" description="Contact DataNexus core about early access to our AI control products and practice databases." />;
+export const Head = ({ location }) => <SeoHead path={location.pathname} breadcrumbs={[{ name: "Contact", path: "/contact/" }]} pageTitle="Contact Us" description="Contact DataNexus core about early access to our AI control products and practice databases." />;

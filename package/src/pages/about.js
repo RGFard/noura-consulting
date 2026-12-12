@@ -86,4 +86,4 @@ query AboutPageData {
 
 export default AboutPage;
 
-export const Head = () => <SeoHead pageTitle="About Page" description="About DataNexus core: we build the checks, limits and records that let companies put AI to work safely, before and after it goes live." />;
+export const Head = ({ location }) => <SeoHead path={location.pathname} breadcrumbs={[{ name: "About", path: "/about/" }]} pageTitle="About Us" description="About DataNexus core: we build the checks, limits and records that let companies put AI to work safely, before and after it goes live." />;

@@ -85,8 +85,8 @@ const Layout = ({ children }) => {
     <SiteMetadataContext.Provider value={siteMetadata}>
       <CaptionContext.Provider value={captions}>
         <div className="container">
-          {/* Accessibility / SEO */}
-          <h1 className="container__hidden">{header}</h1>
+          {/* The slogan, for screen readers. Each page has its own h1. */}
+          <p className="container__hidden">{header}</p>
 
           <Header siteMetadata={siteMetadata} />
 

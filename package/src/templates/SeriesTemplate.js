@@ -6,6 +6,7 @@ import { GatsbyImage, getImage } from "gatsby-plugin-image";
 import SeoHead from "../components/general/Head";
 import Button from "../components/general/Button";
 import { readMinutes, metaLine, blogUrl } from "../utils/blogMeta";
+import { absoluteUrl, metaDescription } from "../utils/seo";
 
 const SeriesTemplate = ({ data }) => {
   const series = data?.contentfulBlogSeries;
@@ -82,6 +83,9 @@ export const query = graphql`
       coverImage {
         gatsbyImageData(layout: CONSTRAINED, placeholder: DOMINANT_COLOR)
         description
+        file {
+          url
+        }
       }
     }
     allContentfulBlog {
@@ -108,9 +112,38 @@ export const query = graphql`
 
 export default SeriesTemplate;
 
-export const Head = ({ data }) => (
-  <SeoHead
-    pageTitle={data?.contentfulBlogSeries?.title}
-    description={data?.contentfulBlogSeries?.description?.description?.slice(0, 160)}
-  />
-);
+export const Head = ({ data, location }) => {
+  const series = data?.contentfulBlogSeries;
+  const description = metaDescription(series?.description?.description);
+  const parts = (data?.allContentfulBlog?.nodes ?? [])
+    .filter((b) => b.series?.slug === series?.slug)
+    .sort((a, b) => (a.seriesPart || 0) - (b.seriesPart || 0));
+  return (
+    <SeoHead
+      path={location.pathname}
+      pageTitle={series?.title ? `${series.title}: AI Acquisitions Series` : undefined}
+      description={description}
+      image={series?.coverImage?.file?.url}
+      imageAlt={series?.coverImage?.description || series?.title}
+      breadcrumbs={[
+        { name: "Blog", path: "/blog/" },
+        { name: series?.title, path: location.pathname },
+      ]}
+      jsonLd={[
+        {
+          "@context": "https://schema.org",
+          "@type": "CreativeWorkSeries",
+          name: series?.title,
+          description,
+          url: absoluteUrl(location.pathname),
+          publisher: { "@id": "https://datanexuscore.com/#organization" },
+          hasPart: parts.map((b) => ({
+            "@type": "BlogPosting",
+            headline: b.friendlyTitle,
+            url: absoluteUrl(blogUrl(b)),
+          })),
+        },
+      ]}
+    />
+  );
+};

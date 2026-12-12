@@ -62,4 +62,11 @@ query BlogPageData {
   }
 `;
 
-export const Head = () => <SeoHead pageTitle="Blog Page" description="Articles from DataNexus core on AI, data, and keeping AI under control at work." />;
+export const Head = ({ location }) => (
+  <SeoHead
+    path={location.pathname}
+    breadcrumbs={[{ name: "Blog", path: "/blog/" }]}
+    pageTitle="AI Governance and Risk Blog"
+    description="Articles from DataNexus core on AI governance, AI risk and keeping AI under control at work, including the Why Big Tech Buys AI series on AI acquisitions."
+  />
+);;

@@ -185,3 +185,119 @@ exports.createSchemaCustomization = ({ actions }) => {
     }
   `);
 };
+
+/**
+ * -----------------------------------------
+ * 4️⃣ Sitemap and forwarding for old addresses
+ * -----------------------------------------
+ * After every build:
+ *  - public/sitemap.xml lists every real page, with the date it last changed, so new
+ *    articles and services are added on their own. (gatsby-browser.js also reads it.)
+ *  - each old address in src/utils/seoConfig.js gets a small page that sends visitors
+ *    and search engines straight to its new place.
+ */
+const fs = require("fs");
+const { SITE_URL, NOINDEX_PATHS, OLD_ADDRESSES } = require("./src/utils/seoConfig");
+
+const withSlash = (p) => (p.endsWith("/") ? p : `${p}/`);
+const escapeXml = (s) =>
+  String(s).replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" }[c]));
+
+exports.onPostBuild = async ({ graphql, reporter }) => {
+  const publicDir = path.join(__dirname, "public");
+
+  const { data, errors } = await graphql(`
+    {
+      allSitePage {
+        nodes {
+          path
+        }
+      }
+      allContentfulService {
+        nodes {
+          slug
+          updatedAt
+        }
+      }
+      allContentfulBlog {
+        nodes {
+          slug
+          updatedAt
+        }
+      }
+      allContentfulBlogSeries {
+        nodes {
+          slug
+          updatedAt
+        }
+      }
+    }
+  `);
+  if (errors) throw errors;
+
+  const updated = {};
+  data.allContentfulService.nodes.forEach((n) => (updated[`/services/${n.slug}/`] = n.updatedAt));
+  data.allContentfulBlog.nodes.forEach((n) => (updated[`/blog/${n.slug}/`] = n.updatedAt));
+  data.allContentfulBlogSeries.nodes.forEach((n) => (updated[`/blog/series/${n.slug}/`] = n.updatedAt));
+  const newest = (...dates) => dates.filter(Boolean).sort().pop();
+  const newestUnder = (prefix) =>
+    newest(...Object.entries(updated).filter(([p]) => p.startsWith(prefix)).map(([, d]) => d));
+
+  // Listing pages change when anything listed on them changes.
+  updated["/blog/"] = newestUnder("/blog/");
+  updated["/services/"] = newestUnder("/services/");
+  updated["/"] = newest(updated["/blog/"], updated["/services/"]);
+
+  const priority = (p) => {
+    if (p === "/") return "1.0";
+    if (p === "/services/" || p.startsWith("/services/")) return "0.9";
+    if (["/pricing/", "/contact/", "/about/", "/blog/"].includes(p)) return "0.7";
+    return "0.6";
+  };
+
+  const paths = [...new Set(data.allSitePage.nodes.map((n) => withSlash(n.path)))]
+    .filter((p) => !NOINDEX_PATHS.includes(p) && !p.startsWith("/404") && !p.startsWith("/dev-404"))
+    .sort((a, b) => (a === "/" ? -1 : b === "/" ? 1 : a.localeCompare(b)));
+
+  const urls = paths
+    .map((p) => {
+      const lastmod = updated[p] ? `\n    <lastmod>${updated[p].slice(0, 10)}</lastmod>` : "";
+      return `  <url>\n    <loc>${escapeXml(SITE_URL + p)}</loc>${lastmod}\n    <priority>${priority(p)}</priority>\n  </url>`;
+    })
+    .join("\n");
+
+  fs.writeFileSync(
+    path.join(publicDir, "sitemap.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+  );
+  reporter.info(`sitemap.xml: ${paths.length} pages`);
+
+  // Old addresses -> new place. A page that exists again is left alone.
+  let forwarded = 0;
+  Object.entries(OLD_ADDRESSES).forEach(([from, to]) => {
+    const dir = path.join(publicDir, from);
+    const file = path.join(dir, "index.html");
+    if (fs.existsSync(file)) return;
+    const target = SITE_URL + withSlash(to);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(
+      file,
+      `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>This page has moved | DataNexus core</title>
+<link rel="canonical" href="${target}">
+<meta http-equiv="refresh" content="0; url=${target}">
+<script>window.location.replace(${JSON.stringify(withSlash(to))});</script>
+</head>
+<body>
+<p>This page has moved to <a href="${target}">${target}</a>.</p>
+</body>
+</html>
+`
+    );
+    forwarded += 1;
+  });
+  reporter.info(`old addresses forwarded: ${forwarded}`);
+};

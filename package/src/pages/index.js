@@ -22,7 +22,11 @@ export default function HomePage({ data }) {
         <Video src={homeTopBannerVideo} dark />
       </div>
 
-      <PageIntro intro={data.contentfulPageIntro} />
+      <h1 className="container__hidden">
+        DataNexus core: AI safety and control products that keep AI under control, before and after it goes live
+      </h1>
+
+      <PageIntro intro={data.contentfulPageIntro} headingLevel={2} />
 
       <Services
         maxOrder={10}
@@ -80,4 +84,4 @@ export const query = graphql`
   }
 `;
 
-export const Head = () => <SeoHead pageTitle="Home Page" description="DataNexus core builds products that keep AI under control, before and after it goes live: safety for AI on industrial machines, spend control for AI coding tools, data guards for AI answers, and practice databases for AI agents." />;
+export const Head = ({ location }) => <SeoHead path={location.pathname} pageTitle="AI Safety and Control Products for Business" description="DataNexus core builds products that keep AI under control, before and after it goes live: safety for AI on industrial machines, spend control for AI coding tools, data guards for AI answers, and practice databases for AI agents." />;

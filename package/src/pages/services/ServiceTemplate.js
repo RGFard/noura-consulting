@@ -3,6 +3,7 @@ import { graphql } from "gatsby";
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
 
 import SeoHead from "../../components/general/Head";
+import { serviceJsonLd, metaDescription } from "../../utils/seo";
 import Video from "../../components/general/Video";
 import setupRichText from "../../utils/setupRichText";
 import PageIntro from "../../components/site/pageIntro/PageIntro";
@@ -96,7 +97,11 @@ export const query = graphql`
           placeholder: DOMINANT_COLOR
         )
         description
+        file {
+          url
+        }
       }
+      updatedAt
       video {
         title
         description
@@ -160,9 +165,43 @@ export const query = graphql`
 
 export default ServiceTemplate;
 
-export const Head = ({ data }) => (
-  <SeoHead
-    pageTitle={data?.contentfulService?.friendlyTitle}
-    description={data?.contentfulService?.shortDescription}
-  />
-);
+// Search keywords for each product, used in its structured data.
+const SERVICE_KEYWORDS = {
+  "ai-safety-guard-for-industrial-machines":
+    "industrial AI safety, AI safety for machines, AI on the factory floor, AI guardrails for industrial control",
+  "ai-coding-tools-control-center":
+    "AI coding tools cost control, AI coding assistant spend, Copilot and Cursor spend dashboard, AI developer tools governance",
+  "ai-data-guard-and-answer-checker":
+    "AI data access control, LLM answer checking, AI hallucination detection, AI database guard",
+  "practice-databases-for-ai-training":
+    "synthetic company databases, AI agent training data, test data for AI agents, realistic practice databases",
+};
+
+export const Head = ({ data, location }) => {
+  const service = data?.contentfulService;
+  const name = service?.friendlyTitle;
+  const description = metaDescription(service?.shortDescription);
+  const image = service?.mainImage?.file?.url;
+  return (
+    <SeoHead
+      path={location.pathname}
+      pageTitle={name}
+      description={description}
+      image={image}
+      imageAlt={service?.mainImage?.description || name}
+      breadcrumbs={[
+        { name: "Services", path: "/services/" },
+        { name, path: location.pathname },
+      ]}
+      jsonLd={[
+        serviceJsonLd({
+          name,
+          description,
+          path: location.pathname,
+          image,
+          keywords: SERVICE_KEYWORDS[service?.slug],
+        }),
+      ]}
+    />
+  );
+};
