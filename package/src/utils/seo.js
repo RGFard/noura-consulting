@@ -24,7 +24,13 @@ export const absoluteUrl = (path = "/") => {
 export const imageUrl = (src) => {
   if (!src) return null;
   if (src.startsWith("//")) {
-    const isContentfulImage = src.includes("images.ctfassets.net");
+    let host = "";
+    try {
+      host = new URL(`https:${src}`).hostname;
+    } catch (e) {
+      return null;
+    }
+    const isContentfulImage = host === "images.ctfassets.net";
     return `https:${src}${isContentfulImage ? "?w=1200&h=630&fit=fill&fm=jpg&q=85" : ""}`;
   }
   if (src.startsWith("/")) return `${SITE_URL}${src}`;
