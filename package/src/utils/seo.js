@@ -1,7 +1,12 @@
 // Helpers for page titles, share images and structured data (JSON-LD).
-import { SITE_URL, BRAND } from "./seoConfig";
+import { SITE_URL, BRAND, NOINDEX_PATHS } from "./seoConfig";
 
 export { SITE_URL, BRAND };
+
+export const isNoindexPath = (path = "/") => {
+  const p = path.endsWith("/") ? path : `${path}/`;
+  return NOINDEX_PATHS.includes(p) || NOINDEX_PATHS.includes(path);
+};
 
 export const LINKEDIN_URL = "https://www.linkedin.com/company/datanexuscore";
 export const CONTACT_EMAIL = "contact@datanexuscore.com";

@@ -9,6 +9,7 @@ import {
   organizationJsonLd,
   websiteJsonLd,
   breadcrumbJsonLd,
+  isNoindexPath,
 } from "../../utils/seo";
 
 const query = graphql`
@@ -66,7 +67,7 @@ const Head = ({
       <html lang="en" />
       <title>{title}</title>
       <meta name="description" content={desc} />
-      {noindex ? (
+      {noindex || isNoindexPath(path) ? (
         <meta name="robots" content="noindex, follow" />
       ) : (
         <link rel="canonical" href={url} />
