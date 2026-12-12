@@ -3,10 +3,12 @@ import { graphql } from "gatsby";
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
 
 import SeoHead from "../../components/general/Head";
-import { serviceJsonLd, metaDescription } from "../../utils/seo";
+import { serviceJsonLd, faqJsonLd, metaDescription } from "../../utils/seo";
 import Video from "../../components/general/Video";
 import setupRichText from "../../utils/setupRichText";
 import PageIntro from "../../components/site/pageIntro/PageIntro";
+import ServiceFaq from "../../components/site/services/ServiceFaq";
+import serviceFaqs from "../../data/serviceFaqs";
 
 const ServiceTemplate = ({ data }) => {
   const service = data?.contentfulService;
@@ -14,6 +16,7 @@ const ServiceTemplate = ({ data }) => {
 
   const {
     friendlyTitle,
+    slug,
     mainImage,
     description,
     video,
@@ -79,6 +82,8 @@ const ServiceTemplate = ({ data }) => {
             {bodyDescription}
           </div>
         </section>
+
+        <ServiceFaq faqs={serviceFaqs[slug]} />
       </main>
     </>
   );
@@ -201,6 +206,9 @@ export const Head = ({ data, location }) => {
           image,
           keywords: SERVICE_KEYWORDS[service?.slug],
         }),
+        ...(serviceFaqs[service?.slug]?.length
+          ? [faqJsonLd(serviceFaqs[service.slug])]
+          : []),
       ]}
     />
   );

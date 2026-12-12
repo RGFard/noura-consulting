@@ -2,6 +2,7 @@ import * as React from "react";
 import { graphql, Link } from "gatsby";
 
 import "../sass/style.scss";
+import { trackEvent } from "../utils/analytics";
 import SeoHead from "../components/general/Head";
 import Video from "../components/general/Video";
 
@@ -126,7 +127,7 @@ export default function PricingPage({ data }) {
               Tell us which product interests you and what you'd like it to solve. We reply within one business day.
             </p>
           </div>
-          <Link to="/contact/" className="pricingCta__btn">Request early access &rarr;</Link>
+          <Link to="/contact/" className="pricingCta__btn" onClick={() => trackEvent("early_access_click", { page_path: "/pricing/" })}>Request early access &rarr;</Link>
         </section>
       </div>
     </main>

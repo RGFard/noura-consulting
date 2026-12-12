@@ -13,7 +13,6 @@ const VideoIntro = ({ src, imageUrl, description }) => {
         >
           <source src={src} type="video/mp4" />
 
-          Your browser does not support the video tag.
         </video>
       ) : (
         <img

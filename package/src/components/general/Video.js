@@ -18,7 +18,6 @@ const Video = ({ src, title, dark }) => {
             ) : (
                 <video className={className} autoPlay loop muted playsInline>
                     <source src={src} type="video/mp4" />
-                    Your browser is not supported! Use Chrome or Firefox.
                 </video>
             )}
         </section>
